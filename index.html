@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Sky's The Limit: a 60-second flick-and-reaction booth mini-game with an offline local leaderboard for a second monitor.">
+  <title>Sky's The Limit — Booth Mini-Game</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-phase="attract">
+  <canvas id="stage" aria-label="Game playfield"></canvas>
+
+  <div id="hud" class="hud-note" hidden>Esc: back to start · F2: operator</div>
+
+  <div id="overlay" class="overlay active">
+    <!-- Attract -->
+    <section id="screen-attract" class="panel attract">
+      <div class="hero">
+        <p class="eyebrow">Event booth mini-game</p>
+        <h1>Sky's The <span>Limit</span></h1>
+        <p class="tagline">60 seconds. Click every target before it fades. Gold targets are worth 3×.</p>
+        <ul class="how">
+          <li><b>1</b> Click or tap anywhere to start</li>
+          <li><b>2</b> Hit targets fast, don't click empty space</li>
+          <li><b>3</b> Enter your tag and chase today's top score</li>
+        </ul>
+        <button id="start-btn" class="btn primary big" type="button">Play · 60 s</button>
+        <p class="hint">Mouse, touch or Space to start</p>
+      </div>
+      <aside class="board-card">
+        <h2>Today's top 5</h2>
+        <ol id="attract-board" class="board"></ol>
+        <p class="meta">Rounds played today: <span id="rounds-today">0</span></p>
+      </aside>
+    </section>
+
+    <!-- Results -->
+    <section id="screen-results" class="panel results" hidden>
+      <div class="res-main">
+        <p class="eyebrow">Time's up</p>
+        <div class="score-line">
+          <span id="res-score" class="big-score">0</span>
+          <span id="res-grade" class="grade" data-grade="D">D</span>
+        </div>
+        <dl class="stats">
+          <div><dt>Targets hit</dt><dd id="res-hits">0</dd></div>
+          <div><dt>Accuracy</dt><dd id="res-acc">0%</dd></div>
+          <div><dt>Avg reaction</dt><dd id="res-react">—</dd></div>
+          <div><dt>Best reaction</dt><dd id="res-best">—</dd></div>
+          <div><dt>Best streak</dt><dd id="res-streak">0</dd></div>
+          <div><dt>Gold hits</dt><dd id="res-gold">0</dd></div>
+        </dl>
+        <div id="tag-row" class="tag-row">
+          <label for="tag-input">Your tag</label>
+          <input id="tag-input" maxlength="12" autocomplete="off" spellcheck="false" placeholder="PLAYER">
+          <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+          <div class="krow">
+            <button id="key-back" type="button" class="btn small">⌫ Delete</button>
+            <button id="key-clear" type="button" class="btn small">Clear</button>
+          </div>
+          <div class="actions">
+            <button id="save-score" class="btn primary" type="button">Save score</button>
+            <button id="skip-score" class="btn" type="button">Skip</button>
+          </div>
+        </div>
+        <p id="saved-msg" class="saved" aria-live="polite"></p>
+        <button id="play-again" class="btn big" type="button">Play again</button>
+      </div>
+      <aside class="board-card">
+        <h2>Today's top 5</h2>
+        <ol id="results-board" class="board"></ol>
+      </aside>
+    </section>
+
+    <!-- Operator -->
+    <section id="screen-operator" class="panel operator" hidden>
+      <h2>Booth operator</h2>
+      <div class="op-grid">
+        <label>Round length
+          <select id="op-round">
+            <option value="45">45 seconds</option>
+            <option value="60">60 seconds</option>
+            <option value="90">90 seconds</option>
+          </select>
+        </label>
+        <label>Leaderboard title
+          <input id="op-booth" maxlength="32">
+        </label>
+        <label class="check"><input id="op-daily" type="checkbox"> Reset leaderboard every day</label>
+        <label class="check"><input id="op-sound" type="checkbox"> Sound effects</label>
+      </div>
+      <p id="op-stats" class="meta"></p>
+      <div class="actions wrap">
+        <button id="op-save" class="btn primary" type="button">Save settings</button>
+        <button id="op-board" class="btn" type="button">Open 2nd-screen leaderboard</button>
+        <button id="op-export" class="btn" type="button">Export CSV</button>
+        <button id="op-full" class="btn" type="button">Toggle fullscreen</button>
+        <button id="op-attract" class="btn" type="button">Back to start screen</button>
+        <button id="op-reset" class="btn danger" type="button">Clear leaderboard</button>
+        <button id="op-close" class="btn" type="button">Close</button>
+      </div>
+      <p class="hint">Shortcut: F2 or Ctrl+Shift+O. Everything is stored locally in this browser; no internet needed.</p>
+    </section>
+  </div>
+
+  <button id="operator-btn" class="op-fab" type="button" title="Booth operator (F2)" aria-label="Booth operator">⚙</button>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>

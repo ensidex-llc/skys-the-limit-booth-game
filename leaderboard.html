@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sky's The Limit — Live Booth Leaderboard</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="lb-page">
+  <main class="lb-wrap">
+    <header class="lb-head">
+      <div>
+        <p class="eyebrow">Sky's The Limit</p>
+        <h1 id="lb-title">BOOTH LEADERBOARD</h1>
+      </div>
+      <div class="lb-meta">
+        <div><span class="lbl">Day</span><span id="lb-day">—</span></div>
+        <div><span class="lbl">Rounds today</span><span id="lb-rounds">0</span></div>
+        <div><span class="lbl">Top score</span><span id="lb-top">0</span></div>
+      </div>
+    </header>
+    <ol id="lb-list" class="lb-list"></ol>
+    <footer class="lb-foot">Beat the top score at the booth · Updates live · Works offline</footer>
+  </main>
+  <script type="module" src="src/board.js"></script>
+</body>
+</html>
